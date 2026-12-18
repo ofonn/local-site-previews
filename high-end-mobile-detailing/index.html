@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>High End Mobile Detailing | Mobile Auto Detailing in San Antonio, TX</title>
+  <meta name="description" content="Studio-grade mobile car detailing in San Antonio, TX. We bring spot-free water and power right to your driveway." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"High End Mobile Detailing","description":"Full interior and exterior mobile detailing across San Antonio. We bring our own water, power, and commercial-grade products.","telephone":"+13856288197","areaServed":"San Antonio, TX and surrounding areas","openingHours":"Mon to Sat, 7:30 AM to 6:30 PM"}</script>
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111116;
+      --surface-2: #181820;
+      --line: rgba(255, 255, 255, 0.1);
+      --ink: #fafafa;
+      --muted: #a1a1aa;
+      --amber: #f59e0b;
+      --progress-color: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.03em; }
+    .wrap { width: min(1160px, calc(100% - 2rem)); margin: 0 auto; }
+    
+  /* Dynamic Scroll-Reveal & Micro-Interactions */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.reveal-left { transform: translateX(-28px); }
+  .reveal.reveal-right { transform: translateX(28px); }
+  .reveal.reveal-scale { transform: scale(0.95); }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .delay-1 { transition-delay: 0.08s; }
+  .delay-2 { transition-delay: 0.16s; }
+  .delay-3 { transition-delay: 0.24s; }
+  .delay-4 { transition-delay: 0.32s; }
+
+  /* Scroll progress hairline */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 90;
+    background: var(--progress-color, #f59e0b);
+    transition: width 0.08s linear;
+    pointer-events: none;
+  }
+
+  /* Smooth image zoom on hover */
+  .img-zoom { overflow: hidden; }
+  .img-zoom img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .img-zoom:hover img { transform: scale(1.06); }
+
+  /* Subtle Ken Burns hero motion */
+  @keyframes slowDrift {
+    0% { transform: scale(1.02) translate3d(0, 0, 0); }
+    100% { transform: scale(1.09) translate3d(-1%, -1%, 0); }
+  }
+  .hero-motion { animation: slowDrift 18s ease-in-out infinite alternate; }
+
+  /* Infinite marquee strip */
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-viewport { overflow: hidden; width: 100%; }
+  .marquee-track {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    animation: marqueeScroll 36s linear infinite;
+  }
+  .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero-motion, .marquee-track { animation: none !important; }
+  }
+
+
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8, 8, 10, 0.8); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 1rem; }
+    .brand { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.55rem; }
+    .brand-mark { width: 10px; height: 10px; background: var(--amber); border-radius: 2px; transform: rotate(45deg); }
+    .nav-links { display: flex; gap: 1.6rem; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a { text-decoration: none; color: inherit; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-call {
+      text-decoration: none; background: var(--amber); color: #08080a;
+      font-weight: 700; font-size: 0.88rem; padding: 0.6rem 1.05rem; border-radius: 8px; white-space: nowrap;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .nav-call:hover { background: #fbbf24; transform: translateY(-1px); }
+
+    /* Full-bleed Hero with Ken Burns Motion */
+    .hero {
+      position: relative;
+      min-height: clamp(580px, 84vh, 780px);
+      display: flex;
+      align-items: flex-end;
+      padding: 4.5rem 0 4rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 55%;
+      filter: brightness(0.6) contrast(1.06);
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,8,10,0.3) 0%, rgba(8,8,10,0.5) 45%, rgba(8,8,10,0.97) 100%),
+                  linear-gradient(90deg, rgba(8,8,10,0.9) 0%, rgba(8,8,10,0.32) 60%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 740px; }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: rgba(24, 24, 32, 0.85); border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.42rem 0.9rem; border-radius: 999px; font-size: 0.84rem; margin-bottom: 1.2rem;
+    }
+    .rating-pill strong { color: var(--amber); }
+    .hero h1 { margin: 0 0 1rem; font-size: clamp(2.5rem, 5.8vw, 4.3rem); line-height: 1.02; font-weight: 700; }
+    .hero p { margin: 0 0 1.9rem; color: #d4d4d8; font-size: clamp(1rem, 1.8vw, 1.18rem); max-width: 580px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .btn-amber {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--amber); color: #08080a; font-weight: 700; text-decoration: none;
+      padding: 0.95rem 1.55rem; border-radius: 10px; border: 0; cursor: pointer; font-size: 0.98rem;
+      transition: transform 0.18s, background 0.18s;
+    }
+    .btn-amber:hover { background: #fbbf24; transform: translateY(-2px); }
+    .btn-glass {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(8px); color: #fff; font-weight: 600; text-decoration: none;
+      padding: 0.95rem 1.55rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); font-size: 0.98rem;
+    }
+    .btn-glass:hover { background: rgba(255,255,255,0.16); }
+
+    /* Animated Metrics Strip */
+    .metrics { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric { padding: 1.5rem 1.25rem; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric-val { font-family: "Space Grotesk", sans-serif; font-size: 1.75rem; font-weight: 700; color: var(--amber); line-height: 1.1; }
+    .metric-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
+
+    section { padding: clamp(3.8rem, 7vw, 5.8rem) 0; }
+    .kicker { color: var(--amber); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.5rem; }
+    h2 { margin: 0 0 0.65rem; font-size: clamp(1.85rem, 3.8vw, 2.8rem); line-height: 1.07; }
+    .lead { margin: 0; color: var(--muted); max-width: 580px; font-size: 1rem; }
+
+    /* Photo-Backed Packages + Size Switcher */
+    .pkg-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.3rem; }
+    .size-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.28rem; gap: 0.25rem; }
+    .size-btn { background: transparent; color: var(--muted); border: 0; padding: 0.58rem 0.98rem; border-radius: 7px; font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all 0.16s; }
+    .size-btn.active { background: var(--amber); color: #08080a; }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+    .pkg {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .pkg:hover { transform: translateY(-4px); border-color: rgba(245,158,11,0.45); }
+    .pkg-featured { border-color: rgba(245, 158, 11, 0.6); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); }
+    .pkg-media { position: relative; aspect-ratio: 16/10; background: #181820; }
+    .pkg-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pkg-pill {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--amber); color: #08080a; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 0.28rem 0.7rem; border-radius: 999px;
+    }
+    .pkg-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .pkg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .pkg h3 { margin: 0; font-size: 1.22rem; }
+    .pkg-price { font-family: "Space Grotesk", sans-serif; font-size: 1.65rem; font-weight: 700; color: var(--amber); }
+    .pkg-time { font-size: 0.83rem; color: var(--muted); margin: 0.3rem 0 1.15rem; }
+    .pkg-list { margin: 0 0 1.5rem; padding: 0; list-style: none; display: grid; gap: 0.55rem; flex: 1; }
+    .pkg-list li { font-size: 0.91rem; color: #d4d4d8; padding-left: 1.2rem; position: relative; }
+    .pkg-list li::before { content: "→"; position: absolute; left: 0; color: var(--amber); }
+    .pkg-btn {
+      display: inline-flex; justify-content: center; text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      padding: 0.8rem 1rem; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); background: var(--surface-2);
+      transition: all 0.16s;
+    }
+    .pkg-featured .pkg-btn { background: var(--amber); color: #08080a; border-color: var(--amber); }
+    .pkg-btn:hover { border-color: var(--amber); }
+
+    /* Full-Bleed Parallax Ceramic Banner */
+    .parallax-band {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .parallax-band img {
+      position: absolute; inset: -15% 0; width: 100%; height: 130%;
+      object-fit: cover; filter: brightness(0.45);
+    }
+    .parallax-inner { position: relative; z-index: 2; max-width: 680px; padding: 3.5rem 0; }
+
+    /* Dual-Photo Craft Bento */
+    .craft { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .craft-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.4rem; align-items: center; }
+    .craft-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .craft-photos .tall { grid-column: span 2; aspect-ratio: 16/9; }
+    .craft-photos .tile { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4/3; }
+    .craft-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .craft-points { display: grid; gap: 1.15rem; margin-top: 1.6rem; }
+    .craft-point { border-left: 2px solid var(--amber); padding-left: 1rem; }
+    .craft-point strong { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
+    .craft-point span { color: var(--muted); font-size: 0.92rem; }
+
+    /* Reviews */
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .rev { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.45rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .rev-stars { color: var(--amber); letter-spacing: 0.1em; font-size: 0.92rem; }
+    .rev p { margin: 0; color: #e4e4e7; font-size: 0.94rem; flex: 1; }
+    .rev footer { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); padding-top: 0.75rem; border-top: 1px solid var(--line); }
+    .rev footer strong { color: var(--ink); }
+
+    /* Booking */
+    .book-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; margin-top: 2rem; align-items: start; }
+    .form-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.75rem; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .fld { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    label { font-size: 0.84rem; font-weight: 600; color: #d4d4d8; }
+    input, select, textarea { font: inherit; background: #08080a; color: var(--ink); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 0.75rem 0.9rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); }
+    .status { display: none; margin-top: 0.9rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(245,158,11,0.15); color: #fde68a; font-size: 0.9rem; font-weight: 600; }
+
+    .faq-col { display: grid; gap: 0.75rem; }
+    .faq { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
+    .faq summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--amber); font-weight: 700; }
+    .faq[open] summary::after { content: "−"; }
+    .faq p { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .info-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem 1.3rem; }
+    .info-strip small { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .info-strip strong { font-size: 0.92rem; }
+
+    .foot { border-top: 1px solid var(--line); padding: 2rem 0 5rem; color: var(--muted); font-size: 0.86rem; }
+    .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    .mob-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #111116; border-top: 1px solid var(--line); padding: 0.65rem 1rem; gap: 0.65rem; }
+    .mob-bar a { flex: 1; text-align: center; padding: 0.78rem; border-radius: 9px; font-weight: 700; text-decoration: none; font-size: 0.92rem; }
+    .mob-call { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+    .mob-book { background: var(--amber); color: #08080a; }
+
+    @media (max-width: 920px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .pkg-grid, .craft-grid, .rev-grid, .book-grid, .info-strip { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .row2 { grid-template-columns: 1fr; }
+      .mob-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#"><span class="brand-mark"></span>High End Mobile Detailing</a>
+      <nav class="nav-links">
+        <a href="#packages">Packages</a>
+        <a href="#craft">Our Setup</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#book">Book</a>
+      </nav>
+      <a class="nav-call" href="tel:+13856288197">(385) 628-8197</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-bg hero-motion" src="../assets/detailing-hero.jpg" alt="Freshly detailed glossy black SUV in driveway" />
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-content">
+      <div class="rating-pill reveal"><strong>5.0 ★</strong> <span>25 Google Reviews &middot; San Antonio, TX</span></div>
+      <h1 class="reveal delay-1">Studio-grade detailing at your driveway.</h1>
+      <p class="reveal delay-2">Full interior restoration, snow-foam hand wash, and ceramic protection across San Antonio, TX and surrounding areas. Self-contained mobile unit with spot-free water and quiet power.</p>
+      <div class="hero-btns reveal delay-3">
+        <a class="btn-amber" href="#packages">See Live Pricing</a>
+        <a class="btn-glass" href="tel:+13856288197">Call (385) 628-8197</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="wrap metrics-grid">
+      <div class="metric reveal"><div class="metric-val" data-count="100" data-suffix="%">100%</div><div class="metric-lbl">Onboard spot-free water &amp; power</div></div>
+      <div class="metric reveal delay-1"><div class="metric-val" data-count="6" data-suffix=" Mo">6 Mo</div><div class="metric-lbl">Hydrophobic SiO2 paint protection</div></div>
+      <div class="metric reveal delay-2"><div class="metric-val" data-count="15" data-suffix=" Min">15 Min</div><div class="metric-lbl">Average text reply time</div></div>
+      <div class="metric reveal delay-3"><div class="metric-val">5.0 ★</div><div class="metric-lbl">25 Google Reviews</div></div>
+    </div>
+  </div>
+
+  <section id="packages">
+    <div class="wrap">
+      <div class="pkg-header reveal">
+        <div>
+          <div class="kicker">Transparent Pricing</div>
+          <h2>Pick your vehicle size for exact pricing.</h2>
+          <p class="lead">No surprise driveway upcharges. Toggle your vehicle type below to see your exact rate.</p>
+        </div>
+        <div class="size-toggle" role="group" aria-label="Vehicle size">
+          <button type="button" class="size-btn active" data-add="0" data-label="Sedan / Coupe">Sedan / Coupe</button>
+          <button type="button" class="size-btn" data-add="25" data-label="Mid-Size SUV">SUV (+$25)</button>
+          <button type="button" class="size-btn" data-add="40" data-label="Truck / 3-Row">Truck / 3-Row (+$40)</button>
+        </div>
+      </div>
+      <div class="pkg-grid">
+      <article class="pkg reveal delay-1">
+        <div class="pkg-media img-zoom">
+          <img src="../assets/detailing-steam.jpg" alt="Conditioned leather car seats and console" />
+          
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <h3>Interior Deep Reset</h3>
+            <div class="pkg-price" data-base="145">$145</div>
+          </div>
+          <div class="pkg-time">2 to 2.5 hrs &middot; Driveway or office</div>
+          <ul class="pkg-list">
+            <li>Hot-water carpet &amp; seat extraction</li><li>Steam sanitize vents, console &amp; cupholders</li><li>Matte UV leather &amp; trim conditioning</li><li>Streak-free interior &amp; exterior glass</li>
+          </ul>
+          <a class="pkg-btn" href="#book" data-pick="Interior Deep Reset">Select Package</a>
+        </div>
+      </article>
+      <article class="pkg reveal delay-2 pkg-featured">
+        <div class="pkg-media img-zoom">
+          <img src="../assets/detailing-foam.jpg" alt="Snow foam hand wash on dark sports sedan" />
+          <span class="pkg-pill">Most Booked</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <h3>Full Studio Reset</h3>
+            <div class="pkg-price" data-base="225">$225</div>
+          </div>
+          <div class="pkg-time">3.5 to 4 hrs &middot; Driveway or office</div>
+          <ul class="pkg-list">
+            <li>Complete Interior Deep Reset included</li><li>pH-neutral foam bath &amp; clay bar decon</li><li>Deep wheel barrel &amp; tire satin dressing</li><li>6-month SiO2 ceramic paint sealant</li>
+          </ul>
+          <a class="pkg-btn" href="#book" data-pick="Full Studio Reset">Select Package</a>
+        </div>
+      </article>
+      <article class="pkg reveal delay-3">
+        <div class="pkg-media img-zoom">
+          <img src="../assets/detailing-wheel.jpg" alt="Freshly detailed alloy wheel and satin tire" />
+          
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <h3>Maintenance Wash &amp; Seal</h3>
+            <div class="pkg-price" data-base="85">$85</div>
+          </div>
+          <div class="pkg-time">60 mins &middot; Driveway or office</div>
+          <ul class="pkg-list">
+            <li>Scratch-free two-bucket hand wash</li><li>Bug, tar &amp; road-film removal</li><li>Quick interior vacuum &amp; dash wipe</li><li>Hydrophobic gloss topper</li>
+          </ul>
+          <a class="pkg-btn" href="#book" data-pick="Maintenance Wash &amp; Seal">Select Package</a>
+        </div>
+      </article></div>
+    </div>
+  </section>
+
+  <div class="parallax-band">
+    <img src="../assets/detailing-ceramic.jpg" alt="Water beading on ceramic coated black paint" data-parallax="0.16" />
+    <div class="wrap parallax-inner reveal">
+      <div class="kicker">Hydrophobic Protection</div>
+      <h2>Paint that sheds rain, dust, and UV rays for months.</h2>
+      <p class="lead" style="color:#e4e4e7;">Every exterior reset finishes with a bonded SiO2 ceramic sealant that locks in mirror gloss and makes future washes effortless.</p>
+    </div>
+  </div>
+
+  <section id="craft" class="craft">
+    <div class="wrap craft-grid">
+      <div class="craft-photos reveal reveal-left">
+        <div class="tile tall img-zoom"><img src="../assets/detailing-interior.jpg" alt="Spotless detailed luxury car interior" /></div>
+        <div class="tile img-zoom"><img src="../assets/detailing-polish.jpg" alt="Dual-action machine polishing car paint" /></div>
+        <div class="tile img-zoom"><img src="../assets/detailing-wheel.jpg" alt="Detailed alloy wheel and tire" /></div>
+      </div>
+      <div class="reveal reveal-right">
+        <div class="kicker">Self-Contained Mobile Rig</div>
+        <h2>We don't need your hose or outlet.</h2>
+        <p class="lead">Keep working from home or stay inside while we reset your vehicle outside.</p>
+        <div class="craft-points">
+          <div class="craft-point">
+            <strong>Deionized spot-free water onboard</strong>
+            <span>Zero mineral spots even in direct afternoon sun.</span>
+          </div>
+          <div class="craft-point">
+            <strong>Commercial steam &amp; hot extraction</strong>
+            <span>Pulls coffee stains, pet hair, and odors out of carpets and leather safely.</span>
+          </div>
+          <div class="craft-point">
+            <strong>Walk-around inspection before you pay</strong>
+            <span>Check every panel and seam when we finish. Pay only when it looks right.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="kicker reveal">Verified Drivers</div>
+      <h2 class="reveal delay-1">Trusted by San Antonio, TX car owners.</h2>
+      <div class="rev-grid">
+      <blockquote class="rev reveal delay-1">
+        <div class="rev-stars">★★★★★</div>
+        <p>"Had dog hair and coffee stains everywhere. Three hours later the truck smelled and looked brand new in my own driveway."</p>
+        <footer><strong>Marcus T.</strong><span>Ford F-150</span></footer>
+      </blockquote>
+      <blockquote class="rev reveal delay-2">
+        <div class="rev-stars">★★★★★</div>
+        <p>"Showed up right on time while I worked from home. Way easier than dropping my car off at a shop for half the day."</p>
+        <footer><strong>Hannah R.</strong><span>Honda CR-V</span></footer>
+      </blockquote>
+      <blockquote class="rev reveal delay-3">
+        <div class="rev-stars">★★★★★</div>
+        <p>"Zero swirl marks, clean wheel barrels, and super careful around the matte trim. Already booked my monthly maintenance."</p>
+        <footer><strong>Devon K.</strong><span>BMW M340i</span></footer>
+      </blockquote></div>
+    </div>
+  </section>
+
+  <section id="book" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="kicker reveal">Book In 60 Seconds</div>
+      <h2 class="reveal delay-1">Lock in your driveway slot.</h2>
+      <div class="book-grid">
+        <div class="reveal">
+          <form class="form-box" id="quoteForm">
+            <div class="row2">
+              <div class="fld"><label for="name">Your Name</label><input id="name" name="name" required placeholder="Jordan Ellis" /></div>
+              <div class="fld"><label for="phone">Mobile Number</label><input id="phone" name="phone" type="tel" required placeholder="(210) 555-0199" /></div>
+            </div>
+            <div class="row2">
+              <div class="fld">
+                <label for="service">Package</label>
+                <select id="service" name="service">
+                  <option value="Full Studio Reset">Full Studio Reset</option>
+                  <option value="Interior Deep Reset">Interior Deep Reset</option>
+                  <option value="Maintenance Wash & Seal">Maintenance Wash &amp; Seal</option>
+                </select>
+              </div>
+              <div class="fld"><label for="vehicle">Vehicle Make &amp; Model</label><input id="vehicle" name="vehicle" placeholder="e.g. 2022 Ford F-150" /></div>
+            </div>
+            <div class="fld"><label for="details">Preferred Day &amp; Neighborhood</label><textarea id="details" name="details" rows="3" placeholder="e.g. Thursday morning, driveway parking available"></textarea></div>
+            <button type="submit" class="btn-amber" style="width:100%;">Text Quote Request</button>
+            <div class="status" id="formStatus" role="status"></div>
+          </form>
+          <div class="info-strip">
+            <div><small>Direct Line</small><strong><a href="tel:+13856288197" style="color:var(--amber);text-decoration:none;">(385) 628-8197</a></strong></div>
+            <div><small>Hours</small><strong>Mon to Sat, 7:30 AM to 6:30 PM</strong></div>
+            <div><small>Coverage</small><strong>San Antonio, TX and surrounding areas</strong></div>
+          </div>
+        </div>
+        <div class="faq-col reveal delay-1">
+      <details class="faq">
+        <summary>Do you need access to my water or electricity?</summary>
+        <p>No. Our mobile unit has an onboard spot-free water tank and quiet generator.</p>
+      </details>
+      <details class="faq">
+        <summary>Do larger SUVs or trucks cost extra?</summary>
+        <p>Mid-size SUVs add $25 and full-size trucks or 3-row SUVs add $40. We confirm the exact price before we start.</p>
+      </details>
+      <details class="faq">
+        <summary>What if it rains on my appointment day?</summary>
+        <p>We can work under a covered garage or carport, or reschedule you to the next clear day at no charge.</p>
+      </details></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>&copy; 2026 High End Mobile Detailing</div>
+      <div>Mobile Car Detailing &middot; San Antonio, TX</div>
+    </div>
+  </footer>
+
+  <div class="mob-bar">
+    <a class="mob-call" href="tel:+13856288197">Call Now</a>
+    <a class="mob-book" href="#book">Book Slot</a>
+  </div>
+
+  
+  <script>
+    const BOOKING = {"channel":"sms","phoneRaw":"+13856288197","email":"bookings@apexmobiledetail.example","businessName":"High End Mobile Detailing","formAction":""};
+    function submitQuoteForm(form, statusEl, extraSummary) {
+      const data = Object.fromEntries(new FormData(form).entries());
+      const msg = [
+        "Hi " + BOOKING.businessName + ", I'd like a quote:",
+        "Name: " + (data.name || ""),
+        "Phone: " + (data.phone || ""),
+        data.service ? "Service: " + data.service : "",
+        extraSummary || "",
+        data.details ? "Details: " + data.details : ""
+      ].filter(Boolean).join("\n");
+
+      if (BOOKING.formAction) {
+        fetch(BOOKING.formAction, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ ...data, summary: extraSummary || "" })
+        }).then((res) => {
+          if (res.ok) {
+            statusEl.textContent = "Request sent. We will reply shortly.";
+            statusEl.style.display = "block";
+            form.reset();
+          }
+        }).catch(() => {});
+        return;
+      }
+
+      if (BOOKING.channel === "whatsapp") {
+        const digits = BOOKING.phoneRaw.replace(/\D/g, "");
+        window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(msg), "_blank");
+      } else if (BOOKING.channel === "email" && BOOKING.email) {
+        window.location.href = "mailto:" + BOOKING.email + "?subject=" + encodeURIComponent("Quote Request: " + (data.service || BOOKING.businessName)) + "&body=" + encodeURIComponent(msg);
+      } else {
+        window.location.href = "sms:" + BOOKING.phoneRaw + "?body=" + encodeURIComponent(msg);
+      }
+
+      statusEl.textContent = "Opening your messaging app with your quote details pre-filled.";
+      statusEl.style.display = "block";
+    }
+  </script>
+  
+  <script>
+    (() => {
+      const bar = document.querySelector(".scroll-progress");
+      const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+
+      function onScroll() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar && docH > 0) {
+          bar.style.width = Math.min(100, (window.scrollY / docH) * 100) + "%";
+        }
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        for (const el of parallaxEls) {
+          const rect = el.getBoundingClientRect();
+          const speed = Number(el.dataset.parallax || 0.14);
+          const offset = (rect.top - window.innerHeight * 0.5) * speed;
+          el.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0) scale(1.12)";
+        }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // Animated counters
+      const counterIo = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          const target = Number(el.dataset.count || 0);
+          const suffix = el.dataset.suffix || "";
+          const decimals = Number(el.dataset.decimals || 0);
+          const start = performance.now();
+          const duration = 650;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = target * eased;
+            el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val)) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          counterIo.unobserve(el);
+        }
+      }, { threshold: 0.35 });
+
+      document.querySelectorAll("[data-count]").forEach((el) => counterIo.observe(el));
+    })();
+  </script>
+
+  <script>
+    let currentSize = "Sedan / Coupe";
+    let currentAdd = 0;
+
+    document.querySelectorAll(".size-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentAdd = Number(btn.dataset.add || 0);
+        currentSize = btn.dataset.label || "Sedan / Coupe";
+        document.querySelectorAll(".pkg-price").forEach((el) => {
+          el.textContent = "$" + (Number(el.dataset.base) + currentAdd);
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-pick]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const sel = document.getElementById("service");
+        if (sel) sel.value = link.dataset.pick;
+      });
+    });
+
+    const form = document.getElementById("quoteForm");
+    const statusEl = document.getElementById("formStatus");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const veh = document.getElementById("vehicle")?.value || "";
+      submitQuoteForm(form, statusEl, "Vehicle Size: " + currentSize + (veh ? " (" + veh + ")" : ""));
+    });
+  </script>
+</body>
+</html>
